@@ -5,112 +5,117 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohammad Masab | Electrical Engineering & AI Portfolio</title>
 <meta name="description" content="Mohammad Masab - BS Electrical Engineering student at IIUI. PCB design, embedded systems, computer vision and power electronics.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230c3b2e'/><path d='M20 70V30l30 28 30-28v40' fill='none' stroke='%23d9944a' stroke-width='9' stroke-linejoin='round'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2312284c'/><path d='M20 70V30l30 28 30-28v40' fill='none' stroke='%23c9944d' stroke-width='9' stroke-linejoin='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --mask:#0c3b2e; --mask-2:#12503e; --copper:#d9944a; --copper-d:#a8691f;
-  --paper:#f4f6f3; --card:#fff; --ink:#18241f; --muted:#5b6b64; --line:#dde4df;
+  --ivory:#faf8f3; --navy:#12284c; --navy-2:#1d3a6b; --slate:#4a5a73;
+  --gold:#b98234; --gold-l:#e9d3ad; --card:rgba(255,255,255,.88); --line:#e3ded2;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;font-size:1rem}
+body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--ivory);color:var(--navy);line-height:1.7}
 h1,h2,h3,h4{font-family:'Sora',sans-serif;line-height:1.2;margin:0}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* FIXED BACKGROUND PICTURE: stays in place, content scrolls over it */
+.bg{position:fixed;inset:0;z-index:-1;background:
+  linear-gradient(rgba(250,248,243,.84),rgba(250,248,243,.90)),
+  url('background.jpg') center/cover no-repeat,
+  var(--ivory)}
 
 /* nav */
-nav{position:sticky;top:0;z-index:50;background:rgba(12,59,46,.96);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;padding:12px clamp(16px,4vw,48px)}
-.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:'Sora';font-weight:600}
+nav{position:sticky;top:0;z-index:50;background:rgba(250,248,243,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px clamp(16px,4vw,48px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Sora';font-weight:600}
 .logo svg{width:34px;height:34px}
+.logo span{opacity:var(--p,0);transform:translateX(calc((1 - var(--p,0)) * -8px));white-space:nowrap}
+.hero h1{transform-origin:left top;transform:translateY(calc(var(--p,0) * -70px)) scale(calc(1 - var(--p,0) * .55));opacity:calc(1 - var(--p,0) * 1.2);will-change:transform}
+.hero{position:relative}
 .links{display:flex;gap:22px;flex-wrap:wrap}
-.links a{color:#cfe3da;text-decoration:none;font-size:.95rem;font-weight:500}
-.links a:hover{color:var(--copper)}
+.links a{color:var(--slate);text-decoration:none;font-size:.95rem;font-weight:500}
+.links a:hover{color:var(--gold)}
 
-/* hero: the page is a circuit board */
-header{position:relative;overflow:hidden;background:var(--mask);color:#fff;padding:clamp(64px,10vw,120px) clamp(20px,6vw,80px) 80px}
-header svg.traces{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
-.trace{fill:none;stroke:var(--copper);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s ease-out .2s forwards}
-.pad{fill:var(--copper);opacity:0;animation:pop .4s ease-out 3s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes pop{to{opacity:1}}
-.hero{position:relative;max-width:1000px;margin:auto}
-.hero small{display:inline-block;color:#f1c995;border:1px solid rgba(217,148,74,.5);padding:5px 14px;border-radius:999px;font-size:.9rem;margin-bottom:22px}
-.hero h1{font-size:clamp(2.4rem,6.5vw,4.4rem);letter-spacing:-1px;max-width:14ch}
-.hero p{max-width:60ch;color:#cfe3da;font-size:1.15rem;margin:20px 0 32px}
+/* hero */
+header{padding:clamp(60px,9vw,110px) clamp(20px,6vw,80px) 50px}
+.hero{max-width:1000px;margin:auto}
+.hero h1{font-size:clamp(2.5rem,6.5vw,4.4rem);letter-spacing:-1px}
+.badge{display:inline-block;margin:18px 0 0;border:1.5px solid var(--navy);color:var(--navy);padding:6px 16px;border-radius:10px;font-size:.9rem;font-weight:500}
+.hero p{max-width:60ch;color:var(--slate);font-size:1.15rem;margin:22px 0 32px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;padding:12px 22px;border-radius:8px;font-weight:600;text-decoration:none;font-size:.95rem;border:1.5px solid transparent;transition:transform .2s,background .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn.main{background:var(--copper);color:#1b1206}
-.btn.main:hover{background:#e6a65f}
-.btn.ghost{border-color:rgba(255,255,255,.4);color:#fff}
-.btn.ghost:hover{background:rgba(255,255,255,.1)}
-.facts{position:relative;max-width:1000px;margin:56px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:1px solid rgba(255,255,255,.2)}
+.btn{display:inline-block;padding:12px 24px;border-radius:10px;font-weight:600;text-decoration:none;font-size:.95rem;border:1.5px solid var(--navy);color:var(--navy);background:transparent;transition:background .2s,transform .2s}
+.btn:hover{background:rgba(18,40,76,.07);transform:translateY(-2px)}
+.facts{max-width:1000px;margin:52px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border-top:2px solid var(--navy)}
 .facts div{padding:18px 18px 0 0}
-.facts b{display:block;font-family:'Sora';font-size:1.6rem;color:var(--copper)}
-.facts span{color:#cfe3da;font-size:.92rem}
+.facts b{display:block;font-family:'Sora';font-size:1.6rem;color:var(--gold)}
+.facts span{color:var(--slate);font-size:.92rem}
 
-/* sections */
-main{max-width:1000px;margin:auto;padding:0 clamp(20px,5vw,40px)}
-section{padding:72px 0 8px}
-h2{font-size:1.9rem;margin-bottom:8px}
-h2::after{content:"";display:block;width:56px;height:4px;background:var(--copper);margin-top:12px;border-radius:2px}
-.lead{color:var(--muted);max-width:68ch;margin:18px 0 0}
-.about p{max-width:70ch}
+/* sections as panels floating over the fixed background */
+main{max-width:1040px;margin:auto;padding:0 clamp(14px,4vw,30px) 20px}
+section{background:var(--card);backdrop-filter:blur(4px);border:1px solid var(--line);border-radius:16px;padding:clamp(24px,4vw,44px);margin-top:28px;box-shadow:0 8px 30px rgba(18,40,76,.05)}
+h2{font-size:1.8rem;margin-bottom:6px}
+h2::after{content:"";display:block;width:52px;height:4px;background:var(--gold);margin-top:12px;border-radius:2px}
+.lead{color:var(--slate);max-width:68ch;margin:18px 0 0}
+section p{max-width:70ch}
 .lang{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.lang span{background:#e3efe9;color:var(--mask);padding:5px 14px;border-radius:999px;font-weight:600;font-size:.9rem}
+.lang span{background:#e9eef7;color:var(--navy);padding:5px 14px;border-radius:999px;font-weight:600;font-size:.9rem}
 
 /* FYP */
-.fyp{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--copper);border-radius:14px;padding:clamp(22px,4vw,38px);margin-top:26px}
-.fyp h3{font-size:1.4rem;margin-bottom:10px}
+.fyp h3{font-size:1.35rem;margin:18px 0 10px}
 .score{display:flex;flex-wrap:wrap;gap:26px;margin:22px 0}
 .score div{min-width:150px}
-.score b{display:block;font-family:'Sora';font-size:2.2rem;color:var(--mask)}
-.score span{color:var(--muted);font-size:.92rem}
+.score b{display:block;font-family:'Sora';font-size:2.2rem;color:var(--navy)}
+.score span{color:var(--slate);font-size:.92rem}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0}
-.flow span{background:var(--mask);color:#fff;padding:7px 14px;border-radius:6px;font-size:.9rem}
-.flow i{color:var(--copper);font-style:normal;font-weight:700}
-.defects{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.defects span{border:1px solid var(--line);padding:4px 12px;border-radius:6px;font-size:.88rem;background:#fafcfb}
+.flow span{border:1.5px solid var(--navy);color:var(--navy);padding:6px 14px;border-radius:10px;font-size:.9rem;font-weight:500}
+.flow i{color:var(--gold);font-style:normal;font-weight:700}
+.defects{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.defects span{border:1px solid var(--line);padding:4px 12px;border-radius:6px;font-size:.88rem;background:#fff}
 
-/* certificates as rows */
-.certs{margin-top:24px;border-top:1px solid var(--line)}
+/* certificates */
+.certs{margin-top:20px;border-top:1px solid var(--line)}
 .cert{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:20px 4px;border-bottom:1px solid var(--line)}
 .cert h4{font-size:1.1rem}
-.cert p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
-.cert a{color:var(--mask);font-weight:600;text-decoration:none;border:1.5px solid var(--mask);padding:8px 16px;border-radius:8px;font-size:.9rem;transition:.2s}
-.cert a:hover{background:var(--mask);color:#fff}
+.cert p{margin:4px 0 0;color:var(--slate);font-size:.92rem}
+.cert a{color:var(--navy);font-weight:600;text-decoration:none;border:1.5px solid var(--navy);padding:8px 18px;border-radius:10px;font-size:.9rem;transition:.2s}
+.cert a:hover{background:rgba(18,40,76,.07)}
 
 /* skills */
-.skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;margin-top:26px}
-.skillgrid h4{font-size:1rem;margin-bottom:12px;color:var(--mask)}
+.skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:24px}
+.skillgrid h4{font-size:1rem;margin-bottom:12px;color:var(--navy-2)}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags span{background:var(--card);border:1px solid var(--line);padding:5px 13px;border-radius:6px;font-size:.9rem}
-.tags.hw span{border-color:#e7c9a3;background:#fdf6ec}
+.tags span{background:#fff;border:1px solid var(--line);padding:5px 13px;border-radius:6px;font-size:.9rem}
+.tags.hw span{border-color:var(--gold-l);background:#fdf8ef}
 
 /* timeline */
-.tl{margin-top:26px;border-left:3px solid var(--copper);padding-left:26px}
-.tl article{position:relative;margin-bottom:30px}
-.tl article::before{content:"";position:absolute;left:-35px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--copper)}
+.tl{margin-top:24px;border-left:3px solid var(--gold);padding-left:26px}
+.tl article{position:relative;margin-bottom:28px}
+.tl article:last-child{margin-bottom:0}
+.tl article::before{content:"";position:absolute;left:-35px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--ivory);border:3px solid var(--gold)}
 .tl h3{font-size:1.15rem}
-.tl .meta{color:var(--muted);font-size:.92rem;margin:2px 0 8px}
+.tl .meta{color:var(--slate);font-size:.92rem;margin:2px 0 8px}
 .tl ul{margin:0;padding-left:18px;max-width:70ch}
 
-/* contact + footer */
-.contact{background:var(--mask);color:#fff;border-radius:16px;padding:clamp(26px,5vw,48px);margin-top:26px}
-.contact p{color:#cfe3da;max-width:55ch}
-footer{text-align:center;color:var(--muted);padding:48px 20px;font-size:.92rem}
-@media (max-width:640px){.links{gap:14px}.links a{font-size:.85rem}.logo span{display:none}}
-@media (prefers-reduced-motion:reduce){.trace{animation:none;stroke-dashoffset:0}.pad{animation:none;opacity:1}html{scroll-behavior:auto}.btn:hover{transform:none}}
+/* contact */
+.contact{background:var(--navy);color:#fff;border-color:var(--navy)}
+.contact h2{color:#fff}
+.contact p{color:#cdd8ec;max-width:55ch}
+.contact .btn{border-color:rgba(255,255,255,.7);color:#fff}
+.contact .btn:hover{background:rgba(255,255,255,.12)}
+footer{text-align:center;color:var(--slate);padding:40px 20px;font-size:.92rem}
+@media (max-width:640px){.links{gap:14px}.links a{font-size:.85rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
 </style>
 </head>
 <body>
 
+<div class="bg" aria-hidden="true"></div>
+
 <nav>
   <a class="logo" href="#top" aria-label="Mohammad Masab home">
-    <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="18" fill="#12503e"/><path d="M20 70V30l30 28 30-28v40" fill="none" stroke="#d9944a" stroke-width="9" stroke-linejoin="round"/></svg>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="18" fill="#12284c"/><path d="M20 70V30l30 28 30-28v40" fill="none" stroke="#c9944d" stroke-width="9" stroke-linejoin="round"/></svg>
     <span>Mohammad Masab</span>
   </a>
   <div class="links">
@@ -119,22 +124,14 @@ footer{text-align:center;color:var(--muted);padding:48px 20px;font-size:.92rem}
 </nav>
 
 <header id="top">
-  <svg class="traces" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <path class="trace" d="M0 120 H260 L330 190 H640 L700 130 H1200"/>
-    <path class="trace" d="M0 470 H180 L250 400 H520 L580 460 H900 L960 400 H1200"/>
-    <path class="trace" d="M820 0 V90 L880 150 V330 L940 390 H1200"/>
-    <path class="trace" d="M120 600 V520 L180 460"/>
-    <circle class="pad" cx="330" cy="190" r="7"/><circle class="pad" cx="700" cy="130" r="7"/>
-    <circle class="pad" cx="250" cy="400" r="7"/><circle class="pad" cx="960" cy="400" r="7"/><circle class="pad" cx="880" cy="150" r="7"/>
-  </svg>
   <div class="hero">
-    <small>BS Electrical Engineering, IIUI Islamabad</small>
     <h1>Mohammad Masab</h1>
+    <span class="badge">BS Electrical Engineering, IIUI Islamabad</span>
     <p>I design circuit boards and teach machines to inspect them. Hardware engineering, computer vision and embedded systems, from schematic to working prototype.</p>
     <div class="btns">
-      <a class="btn main" href="Mohammad_Masab_Europass_CV.pdf" target="_blank" rel="noopener">Download Europass CV</a>
-      <a class="btn ghost" href="mailto:mohammadmasab567@gmail.com">Email me</a>
-      <a class="btn ghost" href="https://www.fiverr.com/masab42111" target="_blank" rel="noopener">Hire me on Fiverr</a>
+      <a class="btn" href="Mohammad_Masab_Europass_CV.pdf" target="_blank" rel="noopener">Download Europass CV</a>
+      <a class="btn" href="mailto:mohammadmasab567@gmail.com">Email me</a>
+      <a class="btn" href="https://www.fiverr.com/masab42111" target="_blank" rel="noopener">Hire me on Fiverr</a>
     </div>
   </div>
   <div class="facts">
@@ -146,30 +143,28 @@ footer{text-align:center;color:var(--muted);padding:48px 20px;font-size:.92rem}
 </header>
 
 <main>
-  <section id="about" class="about">
+  <section id="about">
     <h2>About me</h2>
     <p class="lead">I am a final-year BS Electrical Engineering student at the International Islamic University, Islamabad (IIUI). My work sits where electronic hardware meets artificial intelligence: multi-layer PCB design, embedded systems, power electronics and computer vision.</p>
     <p>Alongside my degree I work as a freelance PCB designer for international clients, delivering schematics, layouts and fabrication-ready files. I am applying for fully funded Master's programmes in Electrical Engineering, power and energy systems, AI and embedded systems.</p>
     <div class="lang"><span>Pashto</span><span>Urdu</span><span>English</span></div>
   </section>
 
-  <section id="fyp">
+  <section id="fyp" class="fyp">
     <h2>Final year project</h2>
-    <div class="fyp">
-      <h3>Automated PCB Quality Inspection System using Agentic AI</h3>
-      <p>An end-to-end inspection pipeline that photographs a printed circuit board and detects manufacturing defects automatically, without a human checking each board.</p>
-      <div class="score">
-        <div><b>90.4%</b><span>mAP50, YOLOv11n (primary model)</span></div>
-        <div><b>88.4%</b><span>mAP50, YOLOv8n (benchmark)</span></div>
-        <div><b>6</b><span>defect classes</span></div>
-      </div>
-      <div class="flow" aria-label="Pipeline">
-        <span>Camera capture</span><i>&rsaquo;</i><span>Raspberry Pi 4B</span><i>&rsaquo;</i><span>YOLO detection</span><i>&rsaquo;</i><span>Defect report</span>
-      </div>
-      <p>Detected defects:</p>
-      <div class="defects"><span>Mouse bite</span><span>Open circuit</span><span>Short circuit</span><span>Excess copper</span><span>Spur copper</span><span>Missing hole</span></div>
-      <p style="margin-bottom:0">Hardware side: optical inspection on a Raspberry Pi 4B with a high-resolution camera module, together with custom PCB layouts designed in Altium Designer.</p>
+    <h3>Automated PCB Quality Inspection System using Agentic AI</h3>
+    <p>An end-to-end inspection pipeline that photographs a printed circuit board and detects manufacturing defects automatically, without a human checking each board.</p>
+    <div class="score">
+      <div><b>90.4%</b><span>mAP50, YOLOv11n (primary model)</span></div>
+      <div><b>88.4%</b><span>mAP50, YOLOv8n (benchmark)</span></div>
+      <div><b>6</b><span>defect classes</span></div>
     </div>
+    <div class="flow" aria-label="Pipeline">
+      <span>Camera capture</span><i>&rsaquo;</i><span>Raspberry Pi 4B</span><i>&rsaquo;</i><span>YOLO detection</span><i>&rsaquo;</i><span>Defect report</span>
+    </div>
+    <p>Detected defects:</p>
+    <div class="defects"><span>Mouse bite</span><span>Open circuit</span><span>Short circuit</span><span>Excess copper</span><span>Spur copper</span><span>Missing hole</span></div>
+    <p style="margin-bottom:0">Hardware side: optical inspection on a Raspberry Pi 4B with a high-resolution camera module, together with custom PCB layouts designed in Altium Designer.</p>
   </section>
 
   <section id="certificates">
@@ -214,27 +209,31 @@ footer{text-align:center;color:var(--muted);padding:48px 20px;font-size:.92rem}
         <div class="meta">Department of Electrical and Computer Engineering, CGPA 3.20 / 4.00</div>
         <ul><li>Final year, Fall 2026 (7th of 8 semesters).</li><li>Final year design project on automated PCB inspection with AI.</li></ul>
       </article>
-      <article>
-        <h3>Creative brand, MagneticVibe by Hamoudi</h3>
-        <div class="meta">Instagram, @impressiones_de_hamzaa</div>
-        <ul><li>Personalised posters, resin art content and graphic design.</li></ul>
-      </article>
     </div>
   </section>
 
-  <section id="contact">
+  <section id="contact" class="contact">
     <h2>Contact</h2>
-    <div class="contact">
-      <p>Open to fully funded Master's opportunities and PCB design projects. The fastest way to reach me is email.</p>
-      <div class="btns">
-        <a class="btn main" href="mailto:mohammadmasab567@gmail.com">mohammadmasab567@gmail.com</a>
-        <a class="btn ghost" href="Mohammad_Masab_Europass_CV.pdf" target="_blank" rel="noopener">Europass CV (PDF)</a>
-        <a class="btn ghost" href="https://www.instagram.com/impressiones_de_hamzaa" target="_blank" rel="noopener">Instagram</a>
-      </div>
+    <p>Open to fully funded Master's opportunities and PCB design projects. The fastest way to reach me is email.</p>
+    <div class="btns">
+      <a class="btn" href="mailto:mohammadmasab567@gmail.com">mohammadmasab567@gmail.com</a>
+      <a class="btn" href="Mohammad_Masab_Europass_CV.pdf" target="_blank" rel="noopener">Europass CV (PDF)</a>
     </div>
   </section>
 </main>
 
 <footer>&copy; 2026 Mohammad Masab. Islamabad, Pakistan.</footer>
+<script>
+(function(){
+  var h=document.querySelector('.hero h1'),root=document.documentElement,tick=false;
+  function update(){
+    var p=Math.min(Math.max(window.scrollY/(h.offsetHeight*1.6),0),1);
+    root.style.setProperty('--p',p.toFixed(3));
+    tick=false;
+  }
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(update);}},{passive:true});
+  update();
+})();
+</script>
 </body>
 </html>
