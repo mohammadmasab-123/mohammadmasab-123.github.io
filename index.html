@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohammad Masab | Electrical Engineering & AI Portfolio</title>
 <meta name="description" content="Mohammad Masab - BS Electrical Engineering student at IIUI. PCB design, embedded systems, computer vision and power electronics.">
+<meta name="theme-color" content="#12284c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mohammad Masab | Electrical Engineering & AI Portfolio">
+<meta property="og:description" content="PCB design, embedded systems, power electronics and computer vision. Final-year BS Electrical Engineering student at IIUI.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2312284c'/><path d='M20 70V30l30 28 30-28v40' fill='none' stroke='%23c9944d' stroke-width='9' stroke-linejoin='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,16 +31,31 @@ a{color:inherit}
   url('background.jpg') center/cover no-repeat,
   var(--ivory)}
 
-/* nav */
-nav{position:sticky;top:0;z-index:50;background:rgba(250,248,243,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px clamp(16px,4vw,48px)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Sora';font-weight:600}
-.logo svg{width:34px;height:34px}
-.logo span{opacity:var(--p,0);transform:translateX(calc((1 - var(--p,0)) * -8px));white-space:nowrap}
-.hero h1{transform-origin:left top;transform:translateY(calc(var(--p,0) * -70px)) scale(calc(1 - var(--p,0) * .55));opacity:calc(1 - var(--p,0) * 1.2);will-change:transform}
+/* nav: taller bar with the picture behind it */
+nav{position:sticky;top:0;z-index:50;color:#fff;background:linear-gradient(rgba(18,40,76,.84),rgba(18,40,76,.9)),url('background.jpg') center/cover no-repeat,var(--navy);box-shadow:0 4px 18px rgba(18,40,76,.25)}
+.nav-in{max-width:1200px;margin:auto;min-height:78px;display:flex;align-items:center;gap:22px;padding:10px clamp(16px,4vw,40px)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;margin-right:auto;min-width:0}
+.logo svg{width:44px;height:44px;flex:none}
+.who{display:flex;flex-direction:column;opacity:var(--p,0);transform:translateX(calc((1 - var(--p,0)) * -10px));min-width:0}
+.who b{font-family:'Sora';font-size:1.1rem;line-height:1.2;white-space:nowrap}
+.who small{font-size:.78rem;color:#cdd8ec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.links{display:flex;gap:24px}
+.links a{color:#e6ecf7;text-decoration:none;font-size:.95rem;font-weight:500}
+.links a:hover{color:var(--gold-l)}
+.nav-cv{border:1.5px solid rgba(255,255,255,.75);color:#fff;text-decoration:none;padding:9px 18px;border-radius:10px;font-size:.9rem;font-weight:600;white-space:nowrap}
+.nav-cv:hover{background:rgba(255,255,255,.12)}
+.menu-btn{display:none;background:transparent;border:1.5px solid rgba(255,255,255,.75);border-radius:10px;width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer}
+.menu-btn svg{width:22px;height:22px;stroke:#fff}
 .hero{position:relative}
-.links{display:flex;gap:22px;flex-wrap:wrap}
-.links a{color:var(--slate);text-decoration:none;font-size:.95rem;font-weight:500}
-.links a:hover{color:var(--gold)}
+.hero h1{transform-origin:left top;transform:translateY(calc(var(--p,0) * -70px)) scale(calc(1 - var(--p,0) * .55));opacity:calc(1 - var(--p,0) * 1.2);will-change:transform}
+@media (max-width:900px){
+  .nav-in{min-height:68px;gap:12px}
+  .nav-cv{display:none}
+  .menu-btn{display:inline-flex}
+  .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--navy);padding:6px clamp(16px,4vw,40px) 14px}
+  .links.open{display:flex}
+  .links a{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:1rem}
+}
 
 /* hero */
 header{padding:clamp(60px,9vw,110px) clamp(20px,6vw,80px) 50px}
@@ -105,7 +124,33 @@ section p{max-width:70ch}
 .contact .btn{border-color:rgba(255,255,255,.7);color:#fff}
 .contact .btn:hover{background:rgba(255,255,255,.12)}
 footer{text-align:center;color:var(--slate);padding:40px 20px;font-size:.92rem}
+
+/* polish */
+.progress{position:absolute;left:0;bottom:0;height:3px;width:calc(var(--sp,0) * 100%);background:var(--gold)}
+.hero-grid{display:grid;grid-template-columns:1fr 280px;gap:48px;align-items:center}
+.photo{order:2;position:relative;width:280px;height:280px;border-radius:24px;overflow:hidden;border:1.5px solid var(--navy);background:#e9eef7;display:grid;place-items:center;box-shadow:14px 14px 0 rgba(185,130,52,.28)}
+.photo span{font-family:'Sora';font-size:4rem;font-weight:700;color:var(--navy-2)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-text{order:1}
+.sub{font-size:1rem;margin:26px 0 10px;color:var(--navy-2)}
+.interests span{background:#e9eef7;border-color:#d3dcec;font-weight:500}
+.links a.active{color:var(--gold-l);box-shadow:0 2px 0 var(--gold)}
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr;gap:28px}.photo{order:0;width:150px;height:150px;border-radius:20px;box-shadow:8px 8px 0 rgba(185,130,52,.28)}.photo span{font-size:2.4rem}}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
 @media (max-width:640px){.links{gap:14px}.links a{font-size:.85rem}}
+@media (max-width:640px){
+  header{padding:44px 18px 30px}
+  .facts{grid-template-columns:1fr 1fr;margin-top:36px}
+  .facts b{font-size:1.3rem}
+  .btns .btn{flex:1 1 100%;text-align:center}
+  section{padding:22px 18px;margin-top:20px}
+  h2{font-size:1.5rem}
+  .score{gap:18px}.score b{font-size:1.8rem}
+  .cert a{width:100%;text-align:center}
+  .tl{padding-left:20px}.tl article::before{left:-29px}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
 </style>
 </head>
@@ -114,17 +159,26 @@ footer{text-align:center;color:var(--slate);padding:40px 20px;font-size:.92rem}
 <div class="bg" aria-hidden="true"></div>
 
 <nav>
-  <a class="logo" href="#top" aria-label="Mohammad Masab home">
-    <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="18" fill="#12284c"/><path d="M20 70V30l30 28 30-28v40" fill="none" stroke="#c9944d" stroke-width="9" stroke-linejoin="round"/></svg>
-    <span>Mohammad Masab</span>
-  </a>
-  <div class="links">
-    <a href="#about">About</a><a href="#fyp">Project</a><a href="#certificates">Certificates</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+  <div class="progress"></div>
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="Mohammad Masab home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="18" fill="#0b1a33" stroke="rgba(255,255,255,.5)" stroke-width="3"/><path d="M20 70V30l30 28 30-28v40" fill="none" stroke="#e0ad63" stroke-width="9" stroke-linejoin="round"/></svg>
+      <span class="who"><b>Mohammad Masab</b><small>BS Electrical Engineering &bull; PCB Design &bull; Computer Vision</small></span>
+    </a>
+    <div class="links" id="menu">
+      <a href="#about">About</a><a href="#fyp">Project</a><a href="#certificates">Certificates</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    </div>
+    <a class="nav-cv" href="Mohammad_Masab_Europass_CV.pdf" target="_blank" rel="noopener">Europass CV</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
 </nav>
 
 <header id="top">
-  <div class="hero">
+  <div class="hero hero-grid">
+    <div class="photo" aria-hidden="false"><span>MM</span><img src="profile.jpg" alt="Mohammad Masab" onerror="this.remove()"></div>
+    <div class="hero-text">
     <h1>Mohammad Masab</h1>
     <span class="badge">BS Electrical Engineering, IIUI Islamabad</span>
     <p>I design circuit boards and teach machines to inspect them. Hardware engineering, computer vision and embedded systems, from schematic to working prototype.</p>
@@ -132,6 +186,7 @@ footer{text-align:center;color:var(--slate);padding:40px 20px;font-size:.92rem}
       <a class="btn" href="Mohammad_Masab_Europass_CV.pdf" target="_blank" rel="noopener">Download Europass CV</a>
       <a class="btn" href="mailto:mohammadmasab567@gmail.com">Email me</a>
       <a class="btn" href="https://www.fiverr.com/masab42111" target="_blank" rel="noopener">Hire me on Fiverr</a>
+    </div>
     </div>
   </div>
   <div class="facts">
@@ -147,6 +202,9 @@ footer{text-align:center;color:var(--slate);padding:40px 20px;font-size:.92rem}
     <h2>About me</h2>
     <p class="lead">I am a final-year BS Electrical Engineering student at the International Islamic University, Islamabad (IIUI). My work sits where electronic hardware meets artificial intelligence: multi-layer PCB design, embedded systems, power electronics and computer vision.</p>
     <p>Alongside my degree I work as a freelance PCB designer for international clients, delivering schematics, layouts and fabrication-ready files. I am applying for fully funded Master's programmes in Electrical Engineering, power and energy systems, AI and embedded systems.</p>
+    <h3 class="sub">Research interests</h3>
+    <div class="tags interests"><span>Power electronics</span><span>Smart grids and renewable energy systems</span><span>Electric vehicle propulsion and control</span><span>Computer vision for industrial inspection</span><span>Embedded systems</span></div>
+    <h3 class="sub">Languages</h3>
     <div class="lang"><span>Pashto</span><span>Urdu</span><span>English</span></div>
   </section>
 
@@ -233,6 +291,22 @@ footer{text-align:center;color:var(--slate);padding:40px 20px;font-size:.92rem}
   }
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(update);}},{passive:true});
   update();
+  var btn=document.getElementById('menuBtn'),menu=document.getElementById('menu');
+  btn.addEventListener('click',function(){var o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+})();
+</script>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var secs=document.querySelectorAll('main section,.facts');
+  secs.forEach(function(e){e.classList.add('reveal')});
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});
+  secs.forEach(function(e){io.observe(e)});
+  var links=document.querySelectorAll('.links a');
+  var so=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+x.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('main section[id]').forEach(function(e){so.observe(e)});
+  window.addEventListener('scroll',function(){var h=document.documentElement;root=h.style.setProperty('--sp',(h.scrollTop/(h.scrollHeight-h.clientHeight||1)).toFixed(3))},{passive:true});
 })();
 </script>
 </body>
